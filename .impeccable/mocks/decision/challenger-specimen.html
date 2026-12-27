@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>FlipPlay — Spesimen Huruf Interaktif (sketch)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f5ef;--ink:#0a0a0a;--muted:#6a675e;--line:#dedacf}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"Inter",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;border-bottom:1px solid var(--line);font-size:14px}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.03em}
+nav{display:flex;gap:22px;color:var(--muted)}
+.hero{padding:30px 48px 10px}
+.letter{font-size:320px;line-height:.8;font-weight:900;letter-spacing:-.06em}
+.axis{display:flex;align-items:center;gap:16px;max-width:560px;margin:6px 0 26px}
+.axis input{flex:1}
+.axis label{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 48px}
+.cell{border-top:1px solid var(--line);padding-top:14px}
+.cell strong{font-size:30px;font-weight:700;letter-spacing:-.02em;display:block}
+.cell small{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><span class="brand">FlipPlay</span><nav><a href="#">Jelajahi</a><a href="#">Studio</a><a href="#">Keluar</a></nav></header>
+<div class="hero">
+  <div class="letter">Aa</div>
+  <div class="axis"><label>Berat</label><input type="range" min="100" max="900" value="700"><label>900</label></div>
+</div>
+<div class="grid">
+  <div class="cell"><strong>Reakayasa</strong><small>Upcoming · Anime</small></div>
+  <div class="cell"><strong>Kode Dadabase</strong><small>Upcoming · Anime</small></div>
+  <div class="cell"><strong>Video edukasi</strong><small>Deskripsi</small></div>
+  <div class="cell"><strong>2 konten</strong><small>Dari API</small></div>
+</div>
+</body>
+</html>

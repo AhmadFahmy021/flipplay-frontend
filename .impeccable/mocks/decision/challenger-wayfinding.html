@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>FlipPlay — Mural Transit Tengah Malam (sketch)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--enamel:#081a30;--enamel2:#0d2440;--porcelain:#f3ead8;--muted:#93a8c0;--scarlet:#ff5a3c;--cobalt:#2f8fff;--amber:#ffc53d;--green:#3ecf8e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--enamel);color:var(--porcelain);font-family:"Assistant",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+header{display:flex;align-items:center;gap:26px;height:62px;padding:0 36px;background:var(--enamel2);border-bottom:1px solid #173555;font-size:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.brand span{width:22px;height:22px;border-radius:4px;background:var(--scarlet);display:block;transform:rotate(45deg)}
+nav{display:flex;gap:20px;color:var(--muted)}
+nav .on{color:var(--porcelain);font-weight:600}
+.right{margin-left:auto;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}
+.right b{color:var(--porcelain);font-size:11px;letter-spacing:.09em;text-transform:uppercase;border:1px solid #20426b;padding:4px 8px;border-radius:4px}
+.wrap{display:grid;grid-template-columns:1fr 420px;height:838px}
+.pane{padding:26px 36px;overflow:hidden}
+.pane h1{font-size:36px;font-weight:800;letter-spacing:-.02em;margin-bottom:6px}
+.pane p{font-size:14px;color:var(--muted);margin-bottom:22px}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.line{border:1px solid #173555;border-radius:10px;background:var(--enamel2);padding:16px 18px}
+.line header{all:unset;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.line header i{width:12px;height:12px;border-radius:50%;display:block}
+.stop{position:relative;padding:10px 0 10px 24px;border-left:3px solid var(--line);}
+.stop{border-color:var(--cobalt)}
+.stop.scarlet{border-color:var(--scarlet)}
+.stop::before{content:"";position:absolute;left:-8px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--enamel2);border:3px solid var(--porcelain)}
+.stop strong{display:block;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.stop small{font-size:12px;color:var(--muted)}
+.map{background:#061425;border-left:1px solid #173555;padding:24px 26px;position:relative}
+.map h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.map svg{width:100%;height:250px}
+.interchange{margin-top:18px;border:1px solid #173555;border-radius:10px;padding:14px 16px;background:var(--enamel2)}
+.interchange strong{font-size:14px;display:block;margin-bottom:6px}
+.interchange small{font-size:12px;color:var(--muted);line-height:1.5}
+.controls{margin-top:18px;display:flex;gap:10px}
+.controls a{height:42px;flex:1;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-size:13px;font-weight:700}
+.controls .a1{background:var(--scarlet);color:#1b0a06}
+.controls .a2{border:1px solid #20426b;color:var(--porcelain)}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#"><span></span>FlipPlay</a>
+  <nav><a class="on" href="#">Jelajahi</a><a href="#">Creator Studio</a></nav>
+  <div class="right"><span>creator@gmail.com</span><b>creator</b></div>
+</header>
+<div class="wrap">
+  <main class="pane">
+    <h1>Jelajahi FlipPlay</h1>
+    <p>Jalur kategori dan status dari API, dibaca seperti peta layanan.</p>
+    <div class="lines">
+      <section class="line">
+        <header><i style="background:var(--scarlet)"></i>Kategori · Anime</header>
+        <div class="stop scarlet"><strong>Reakayasa</strong><small>Upcoming · video edukasi</small></div>
+        <div class="stop scarlet"><strong>Reakayasa kode dadatabase</strong><small>Upcoming · video edukasi</small></div>
+      </section>
+      <section class="line">
+        <header><i style="background:var(--cobalt)"></i>Status · Upcoming</header>
+        <div class="stop"><strong>Reakayasa</strong><small>Anime · diperbarui 6 Des</small></div>
+        <div class="stop"><strong>Reakayasa kode dadatabase</strong><small>Anime · diperbarui 7 Des</small></div>
+      </section>
+      <section class="line">
+        <header><i style="background:var(--amber)"></i>Status · On going</header>
+        <div class="stop" style="border-color:var(--amber);padding-bottom:22px"><strong>Belum ada konten</strong><small>Tambahkan lewat Creator Studio</small></div>
+      </section>
+      <section class="line">
+        <header><i style="background:var(--green)"></i>Status · Finshed</header>
+        <div class="stop" style="border-color:var(--green);padding-bottom:22px"><strong>Belum ada konten</strong><small>Tambahkan lewat Creator Studio</small></div>
+      </section>
+    </div>
+  </main>
+  <aside class="map">
+    <h2>Peta konten</h2>
+    <svg viewBox="0 0 380 250" aria-hidden="true">
+      <path d="M20 190H360" stroke="#2f8fff" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M20 70H150Q210 70 240 110T340 110H360" stroke="#ff5a3c" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M40 240V110Q40 70 80 70" stroke="#ffc53d" stroke-width="6" fill="none"/>
+      <circle cx="130" cy="190" r="10" fill="#061425" stroke="#f3ead8" stroke-width="4"/>
+      <circle cx="290" cy="190" r="10" fill="#061425" stroke="#f3ead8" stroke-width="4"/>
+      <circle cx="240" cy="110" r="14" fill="#061425" stroke="#ffc53d" stroke-width="4"/>
+      <text x="130" y="222" fill="#f3ead8" font-size="12" font-family="Assistant">Reakayasa</text>
+      <text x="250" y="222" fill="#f3ead8" font-size="12" font-family="Assistant">Kode dadatabase</text>
+    </svg>
+    <div class="interchange"><strong>Persimpangan · Anime × Upcoming</strong><small>2 video bertemu di titik ini. Pindah jalur untuk melihat status lain.</small></div>
+    <div class="controls"><a class="a1" href="#">Tambah konten</a><a class="a2" href="#">Buka Studio</a></div>
+  </aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>FlipPlay — Halaman Leksikon (sketch)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2e8d5;--ink:#0a0a0a;--muted:#5c5446;--line:#c9bba0;--red:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:16px;line-height:1.55}
+a{color:inherit}
+header{display:flex;align-items:center;gap:20px;padding:18px 56px;border-bottom:1px solid var(--line)}
+.brand{font-weight:600;font-size:20px;letter-spacing:-.01em}
+nav{margin-left:auto;display:flex;gap:22px;font-size:15px;color:var(--muted)}
+.wrap{display:grid;grid-template-columns:210px 1fr;min-height:800px}
+.shoulder{border-right:1px solid var(--line);padding:26px 22px;font-size:14px;color:var(--muted)}
+.shoulder div{margin-bottom:16px;position:relative;padding-left:16px}
+.shoulder div::before{content:"";position:absolute;left:0;top:6px;width:8px;height:8px;border:1px solid var(--ink);border-radius:50%}
+.shoulder .cur{color:var(--ink);font-weight:600}
+.shoulder .cur::before{background:var(--red);border-color:var(--red)}
+.main{padding:30px 56px 0}
+.rule{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:8px;margin-bottom:28px}
+.rule h1{font-size:34px;font-weight:600;letter-spacing:-.01em}
+.rule span{font-size:13px;color:var(--muted)}
+.entry{padding:22px 0;border-top:1px solid var(--line)}
+.entry:first-of-type{border-top:2px solid var(--ink)}
+.entry h2{font-size:26px;font-weight:600;margin-bottom:8px}
+.entry p{max-width:62ch;color:var(--muted);font-size:15px}
+.plate{margin-top:14px;display:inline-block;border:2px solid var(--ink);padding:4px}
+.plate span{display:block;width:240px;height:135px;background:linear-gradient(135deg,#c0392b,#d98d3f 55%,#2c4a3b)}
+.meta{display:flex;gap:18px;margin-top:10px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><span class="brand">FlipPlay — Leksikon</span><nav><a href="#">Jelajahi</a><a href="#">Creator Studio</a><a href="#">Keluar</a></nav></header>
+<div class="wrap">
+  <aside class="shoulder">
+    <div class="cur">Anime</div><div>Upcoming</div><div>On going</div><div>Finshed</div>
+  </aside>
+  <main class="main">
+    <div class="rule"><h1>Katalog FlipPlay</h1><span>Anime — Upcoming</span></div>
+    <article class="entry"><h2>Reakayasa</h2><p>Ini adalah sebuah video edukasi.</p><div class="plate"><span></span></div><div class="meta"><span>Status · Upcoming</span><span>Kategori · Anime</span></div></article>
+    <article class="entry"><h2>Reakayasa kode dadatabase</h2><p>Ini adalah sebuah video edukasi.</p><div class="plate"><span style="background:linear-gradient(135deg,#2c4a3b,#3a4a7a)"></span></div><div class="meta"><span>Status · Upcoming</span><span>Kategori · Anime</span></div></article>
+  </main>
+</div>
+</body>
+</html>

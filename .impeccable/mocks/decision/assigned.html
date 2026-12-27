@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>FlipPlay — Streaming Poster Wall (sketch)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#0e0d12;--surface:#16151d;--surface2:#1e1d27;--line:#2c2b37;--text:#f3ead8;--muted:#9a97a8;--accent:#ff5a3c;--ok:#49d58a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--ground);color:var(--text);font-family:"Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.top{display:flex;align-items:center;gap:28px;height:68px;padding:0 48px;border-bottom:1px solid var(--line);background:rgba(14,13,18,.92)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em}
+.brand svg{width:26px;height:26px}
+.nav{display:flex;gap:22px;font-size:14px;font-weight:500;color:var(--muted)}
+.nav .on{color:var(--text)}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;height:36px;width:260px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font-size:13px}
+.menu{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#1a0905;display:grid;place-items:center;font-weight:700;font-size:12px}
+.mode{padding:5px 9px;border:1px solid var(--line);border-radius:6px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+main{padding:26px 48px 0}
+.featured{position:relative;display:grid;grid-template-columns:minmax(0,760px) 1fr;gap:40px;align-items:center;height:352px}
+.poster{position:relative;height:100%;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#22343f 0%,#161d29 48%,#2b1e2a 100%)}
+.poster .art{position:absolute;inset:0;background:radial-gradient(90% 80% at 72% 20%,rgba(255,90,60,.34),transparent 60%),repeating-linear-gradient(115deg,rgba(243,234,216,.07) 0 2px,transparent 2px 22px)}
+.poster .wordmark{position:absolute;left:40px;bottom:34px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:74px;line-height:.9;letter-spacing:-.035em}
+.poster .chip{position:absolute;left:42px;top:32px;display:flex;gap:8px}
+.chip span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:5px;background:rgba(14,13,18,.7);border:1px solid rgba(243,234,216,.18)}
+.chip .hot{background:var(--accent);color:#1a0905;border-color:transparent;font-weight:700}
+.detail h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:44px;line-height:1.04;letter-spacing:-.03em;margin-bottom:14px}
+.detail p{font-size:15px;line-height:1.65;color:var(--muted);max-width:34ch;margin-bottom:24px}
+.actions{display:flex;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid transparent}
+.btn-primary{background:var(--accent);color:#1a0905}
+.btn-ghost{border-color:var(--line);color:var(--text);background:var(--surface)}
+.railhead{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 14px}
+.railhead h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.railhead span{font-size:12px;color:var(--muted)}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{background:var(--surface);border-radius:12px;overflow:hidden;outline:1px solid var(--line);outline-offset:-1px}
+.tile .thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,#2f4a54,#17222c 55%,#3a2430)}
+.tile:nth-child(2) .thumb{background:linear-gradient(160deg,#3d2b46,#1c1826 55%,#2f3a2a)}
+.tile .thumb b{position:absolute;left:14px;bottom:12px;font-family:"Bricolage Grotesque",sans-serif;font-size:24px;letter-spacing:-.02em}
+.tile .thumb i{position:absolute;right:10px;top:10px;font-style:normal;font-size:10px;letter-spacing:.09em;text-transform:uppercase;padding:4px 7px;border-radius:4px;background:rgba(14,13,18,.72);color:#f3ead8}
+.tile .meta{padding:12px 14px 15px}
+.tile .meta strong{display:block;font-size:14px;font-weight:600;margin-bottom:3px}
+.tile .meta small{font-size:12px;color:var(--muted)}
+.tile.focus{outline:2px solid var(--accent);outline-offset:-2px;background:var(--surface2)}
+.emptycard{display:grid;place-items:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13px;padding:20px}
+footer{position:absolute;left:48px;right:48px;bottom:18px;display:flex;justify-content:space-between;font-size:11px;color:#6e6c7c;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5 20 12 4 20.5Z" fill="#ff5a3c"/><path d="M4 3.5 20 12 4 20.5Z" fill="none" stroke="#f3ead8" stroke-width="1.4"/></svg>
+    FlipPlay
+  </a>
+  <nav class="nav"><a class="on" href="#">Jelajahi</a><a href="#">Creator Studio</a><a href="#">Sedang Berjalan</a></nav>
+  <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>Cari judul atau kategori</div>
+  <div class="menu"><span class="mode">creator</span><span class="avatar">C</span><span>Creator</span></div>
+</header>
+<main>
+  <section class="featured">
+    <div class="poster">
+      <div class="art"></div>
+      <div class="chip"><span class="hot">Upcoming</span><span>Anime</span></div>
+      <div class="wordmark">Reakayasa kode dadatabase</div>
+    </div>
+    <div class="detail">
+      <h1>Reakayasa kode dadatabase</h1>
+      <p>Ini adalah sebuah video edukasi. Konten dari API FlipPlay, lengkap dengan thumbnail dan video aslinya.</p>
+      <div class="actions"><a class="btn btn-primary" href="#">Tonton sekarang</a><a class="btn btn-ghost" href="#">Kelola di Studio</a></div>
+    </div>
+  </section>
+  <div class="railhead"><h2>Semua konten</h2><span>2 video · dikelola lewat Creator Studio</span></div>
+  <div class="rail">
+    <article class="tile focus"><div class="thumb"><b>Reakayasa</b><i>upcoming</i></div><div class="meta"><strong>Reakayasa</strong><small>Anime · 5 MB</small></div></article>
+    <article class="tile"><div class="thumb"><b>Kode Dadabase</b><i>upcoming</i></div><div class="meta"><strong>Reakayasa kode dadatabase</strong><small>Anime · 5 MB</small></div></article>
+    <div class="emptycard">Siap untuk video berikutnya</div>
+    <div class="emptycard">Siap untuk video berikutnya</div>
+  </div>
+</main>
+<footer><span>FlipPlay · REST API Laravel · JWT</span><span>Masuk sebagai creator · Keluar</span></footer>
+</body>
+</html>

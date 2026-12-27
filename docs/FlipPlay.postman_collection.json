@@ -1,0 +1,348 @@
+{
+  "info": {
+    "_postman_id": "8f3c1b4e-2d5a-4b8f-9a1e-6c7d0e2f5a9b",
+    "name": "FlipPlay API",
+    "description": "Kumpulan request untuk menguji API FlipPlay (Laravel 12 + JWT). Login/login creator akan menyimpan access_token ke variabel koleksi secara otomatis. Base URL: http://127.0.0.1:8000/api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "storageUrl", "value": "http://127.0.0.1:8000/storage" },
+    { "key": "token", "value": "" },
+    { "key": "mediaId", "value": "" },
+    { "key": "categoryId", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register (user)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mahasiswa Baru\",\n  \"username\": \"mahasiswa1\",\n  \"email\": \"mahasiswa1@gmail.com\",\n  \"password\": \"rahasia123\",\n  \"role\": \"user\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/register", "host": ["{{baseUrl}}"], "path": ["register"] },
+            "description": "Mendaftar akun baru. Role dipaksa menjadi `user` oleh backend.",
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "if (pm.response.code === 201) {",
+                    "    const json = pm.response.json();",
+                    "    pm.collectionVariables.set('token', json.access_token);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "Login (creator)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"creator@gmail.com\",\n  \"password\": \"creator123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/login", "host": ["{{baseUrl}}"], "path": ["login"] },
+            "description": "Login sebagai akun demo creator. Token tersimpan ke variabel `token` untuk request berikutnya.",
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "if (pm.response.code === 200) {",
+                    "    const json = pm.response.json();",
+                    "    pm.collectionVariables.set('token', json.access_token);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "Login (user demo)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@gmail.com\",\n  \"password\": \"user1234\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/login", "host": ["{{baseUrl}}"], "path": ["login"] },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "if (pm.response.code === 200) {",
+                    "    const json = pm.response.json();",
+                    "    pm.collectionVariables.set('token', json.access_token);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "Login (admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@gmail.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/login", "host": ["{{baseUrl}}"], "path": ["login"] },
+            "description": "Login sebagai akun demo admin. Token dipakai untuk request kategori admin (POST/PUT/DELETE).",
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "if (pm.response.code === 200) {",
+                    "    const json = pm.response.json();",
+                    "    pm.collectionVariables.set('token', json.access_token);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/me", "host": ["{{baseUrl}}"], "path": ["me"] },
+            "description": "Mengembalikan profil pengguna dari token Bearer."
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": { "mode": "raw", "raw": "" },
+            "url": { "raw": "{{baseUrl}}/refresh", "host": ["{{baseUrl}}"], "path": ["refresh"] },
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "if (pm.response.code === 200) {",
+                    "    const json = pm.response.json();",
+                    "    pm.collectionVariables.set('token', json.access_token);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": { "mode": "raw", "raw": "" },
+            "url": { "raw": "{{baseUrl}}/logout", "host": ["{{baseUrl}}"], "path": ["logout"] },
+            "description": "Mengeluarkan pengguna dan men-blacklist token saat ini."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Category",
+      "item": [
+        {
+          "name": "List category (publik)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/category", "host": ["{{baseUrl}}"], "path": ["category"] },
+            "description": "Daftar kategori (publik). Menyimpan id kategori pertama ke variabel `categoryId` untuk request update/delete.",
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "if (pm.response.code === 200) {",
+                    "    const json = pm.response.json();",
+                    "    if (json.data && json.data.length) pm.collectionVariables.set('categoryId', json.data[0].id);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "Create category (admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kategori Baru\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/category", "host": ["{{baseUrl}}"], "path": ["category"] },
+            "description": "Membuat kategori baru. Role: admin. Body: name (wajib, maks 255).",
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "type": "text/javascript",
+                  "exec": [
+                    "if (pm.response.code === 201) {",
+                    "    const json = pm.response.json();",
+                    "    if (json.data && json.data.id) pm.collectionVariables.set('categoryId', json.data.id);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          },
+          "response": []
+        },
+        {
+          "name": "Update category (admin)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kategori Diperbarui\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/category/{{categoryId}}", "host": ["{{baseUrl}}"], "path": ["category", "{{categoryId}}"] },
+            "description": "Mengubah nama kategori. Role: admin. Isi variabel `categoryId` dengan id kategori hasil Create/List sebelum menjalankan request."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete category (admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/category/{{categoryId}}", "host": ["{{baseUrl}}"], "path": ["category", "{{categoryId}}"] },
+            "description": "Menghapus kategori. Role: admin. Konten dengan kategori ini ikut terhapus (onDelete cascade).",
+            "response": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Media",
+      "item": [
+        {
+          "name": "List media (publik)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/media", "host": ["{{baseUrl}}"], "path": ["media"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Show media",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/media/{{mediaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["media", "{{mediaId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create media (creator)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "Judul Konten Baru", "type": "text" },
+                { "key": "description", "value": "Deskripsi konten video baru.", "type": "text" },
+                { "key": "status", "value": "upcoming", "type": "text" },
+                { "key": "category_id", "value": "1", "type": "text" },
+                { "key": "thumbnail", "type": "file", "src": [] },
+                { "key": "url", "type": "file", "src": [] }
+              ]
+            },
+            "url": { "raw": "{{baseUrl}}/media", "host": ["{{baseUrl}}"], "path": ["media"] },
+            "description": "Menambah konten. Pilih file thumbnail (gambar ≤2MB) dan file video (mp4/mov/avi/wmv ≤100MB)."
+          },
+          "response": []
+        },
+        {
+          "name": "Update media (creator)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "_method", "value": "PUT", "type": "text" },
+                { "key": "title", "value": "Judul Diperbarui", "type": "text" },
+                { "key": "description", "value": "Deskripsi yang sudah diubah.", "type": "text" },
+                { "key": "status", "value": "on going", "type": "text" },
+                { "key": "category_id", "value": "1", "type": "text" }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/media/{{mediaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["media", "{{mediaId}}"]
+            },
+            "description": "Mengubah konten. Gunakan POST dengan `_method=PUT` agar file multipart terkirim; semua field opsional."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete media (creator)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/media/{{mediaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["media", "{{mediaId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

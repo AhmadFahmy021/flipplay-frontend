@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "title": "Design System: FlipPlay",
+  "extensions": {
+    "colorMeta": {
+      "enamel-900": {
+        "role": "neutral",
+        "displayName": "Enamel Deep",
+        "canonical": "#071322",
+        "tonalRamp": ["#071322", "#0a1a2f", "#0d2340", "#102844", "#1d3a5c", "#3b5c85", "#9bb2cd", "#f3ead8"]
+      },
+      "enamel-800": {
+        "role": "neutral",
+        "displayName": "Enamel Ground",
+        "canonical": "#0a1a2f",
+        "tonalRamp": ["#071322", "#0a1a2f", "#0d2340", "#102844", "#1d3a5c", "#3b5c85", "#9bb2cd", "#f3ead8"]
+      },
+      "enamel-700": {
+        "role": "neutral",
+        "displayName": "Enamel Panel",
+        "canonical": "#0d2340",
+        "tonalRamp": ["#071322", "#0a1a2f", "#0d2340", "#14345a", "#2b5382", "#5a7da8", "#a9bdd4", "#f3ead8"]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Rail Slate",
+        "canonical": "#102844",
+        "tonalRamp": ["#071322", "#0a1a2f", "#0d2340", "#102844", "#1d3a5c", "#3b5c85", "#9bb2cd", "#f3ead8"]
+      },
+      "rail-hi": {
+        "role": "neutral",
+        "displayName": "Rail High",
+        "canonical": "#14345a",
+        "tonalRamp": ["#0a1a2f", "#0d2340", "#102844", "#14345a", "#2b5382", "#5a7da8", "#a9bdd4", "#f3ead8"]
+      },
+      "seam": {
+        "role": "neutral",
+        "displayName": "Seam",
+        "canonical": "#1d3a5c",
+        "tonalRamp": ["#0a1a2f", "#0d2340", "#102844", "#1d3a5c", "#2b5382", "#5a7da8", "#a9bdd4", "#f3ead8"]
+      },
+      "seam-hi": {
+        "role": "neutral",
+        "displayName": "Seam High",
+        "canonical": "#2b5382",
+        "tonalRamp": ["#102844", "#14345a", "#1d3a5c", "#2b5382", "#3b6ba8", "#5a7da8", "#a9bdd4", "#f3ead8"]
+      },
+      "porcelain": {
+        "role": "neutral",
+        "displayName": "Porcelain",
+        "canonical": "#f3ead8",
+        "tonalRamp": ["#071322", "#1d3a5c", "#3b5c85", "#5a7da8", "#9bb2cd", "#c3cdd9", "#e2dccf", "#f3ead8"]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#9bb2cd",
+        "tonalRamp": ["#071322", "#0d2340", "#1d3a5c", "#3b5c85", "#5a7da8", "#9bb2cd", "#b6c6d9", "#e8eef5"]
+      },
+      "mist-dim": {
+        "role": "neutral",
+        "displayName": "Mist Dim",
+        "canonical": "#859dbb",
+        "tonalRamp": ["#071322", "#0d2340", "#1d3a5c", "#3b5c85", "#5a7da8", "#859dbb", "#a6b9d0", "#dbe4ee"]
+      },
+      "scarlet": {
+        "role": "primary",
+        "displayName": "Scarlet Signal",
+        "canonical": "#ff5a3c",
+        "tonalRamp": ["#2b1109", "#4a1a0d", "#7a2a14", "#b23d1c", "#d94a25", "#ff5a3c", "#ff8a72", "#ffc4b6"]
+      },
+      "scarlet-hi": {
+        "role": "primary",
+        "displayName": "Scarlet Signal High",
+        "canonical": "#ff7057",
+        "tonalRamp": ["#3a140c", "#5e2113", "#8a311a", "#b84122", "#e2522f", "#ff7057", "#ff9a85", "#ffcdc2"]
+      },
+      "cobalt": {
+        "role": "secondary",
+        "displayName": "Cobalt Route",
+        "canonical": "#3aa0ff",
+        "tonalRamp": ["#0a1a2f", "#103050", "#164a7a", "#1e6ba8", "#2a86d6", "#3aa0ff", "#7dc1ff", "#c9e4ff"]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Amber Route",
+        "canonical": "#ffd24a",
+        "tonalRamp": ["#2b2208", "#4a3a0c", "#7a5e14", "#a8811c", "#d4a826", "#ffd24a", "#ffe38a", "#fff3cc"]
+      },
+      "jade": {
+        "role": "tertiary",
+        "displayName": "Jade Route",
+        "canonical": "#3ecf8e",
+        "tonalRamp": ["#07231a", "#0e3d2c", "#145e41", "#1e8057", "#2ea470", "#3ecf8e", "#86e3b8", "#d6f7e6"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page hero and large summary figures." },
+      "body": { "displayName": "Body", "purpose": "Content descriptions, form fields, and general text." },
+      "label": { "displayName": "Label", "purpose": "Uppercase rail headings and role badges." }
+    },
+    "shadows": [
+      {
+        "name": "overlay-lift",
+        "value": "0 24px 60px -18px rgba(2, 8, 16, 0.85), 0 2px 8px -2px rgba(2, 8, 16, 0.6)",
+        "purpose": "Floating dialog and confirmation sheet."
+      },
+      {
+        "name": "toast-lift",
+        "value": "0 16px 32px -16px rgba(2, 8, 16, 0.9)",
+        "purpose": "Corner toast notification."
+      }
+    ],
+    "motion": [
+      { "name": "ease-transit", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Default easing for colour, border, and transform state transitions." },
+      { "name": "ease-out-quick", "value": "cubic-bezier(0.4, 0, 1, 1)", "purpose": "Leaving animations (toast out)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "One primary action per view (Masuk, Konten baru, Simpan).",
+      "html": "<button class=\"ds-btn-primary\">Konten baru</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.4375rem; height: 2.5rem; padding-inline: 0.9375rem; border: 1px solid transparent; border-radius: 0.625rem; background: var(--color-scarlet, #ff5a3c); color: #1a0a05; font-family: Figtree, ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; letter-spacing: -0.005em; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 170ms cubic-bezier(0.22, 1, 0.36, 1), transform 110ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background: var(--color-scarlet-hi, #ff7057); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-amber, #ffd24a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Neutral companion action (Keluar, Batal).",
+      "html": "<button class=\"ds-btn-secondary\">Keluar</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.4375rem; height: 2.5rem; padding-inline: 0.9375rem; border: 1px solid var(--color-seam, #1d3a5c); border-radius: 0.625rem; background: var(--color-rail, #102844); color: var(--color-porcelain, #f3ead8); font-family: Figtree, ui-sans-serif, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; line-height: 1; white-space: nowrap; cursor: pointer; transition: background-color 170ms cubic-bezier(0.22, 1, 0.36, 1), border-color 170ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-secondary:hover { background: var(--color-rail-hi, #14345a); border-color: var(--color-seam-hi, #2b5382); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-amber, #ffd24a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive confirmation inside the delete dialog.",
+      "html": "<button class=\"ds-btn-danger\">Hapus</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; gap: 0.4375rem; height: 2.125rem; padding-inline: 0.6875rem; border: 1px solid transparent; border-radius: 0.5625rem; background: #f5472a; color: #1a0a05; font-family: Figtree, ui-sans-serif, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; line-height: 1; cursor: pointer; transition: background-color 170ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-danger:hover { background: #ff6047; } .ds-btn-danger:focus-visible { outline: 2px solid var(--color-amber, #ffd24a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Field with label, hint, and per-field error.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Judul konten</span><input class=\"ds-input\" type=\"text\" placeholder=\"Judul konten\" /><span class=\"ds-hint\">Maksimal 200 karakter.</span></label>",
+      "css": ".ds-field { display: block; } .ds-label { display: block; margin-bottom: 0.375rem; font-family: Figtree, ui-sans-serif, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; color: var(--color-porcelain, #f3ead8); } .ds-input { box-sizing: border-box; width: 100%; height: 2.625rem; padding-inline: 0.75rem; border: 1px solid var(--color-seam, #1d3a5c); border-radius: 0.625rem; background: var(--color-enamel-900, #071322); color: var(--color-porcelain, #f3ead8); font-family: Figtree, ui-sans-serif, system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.45; caret-color: var(--color-amber, #ffd24a); transition: border-color 170ms cubic-bezier(0.22, 1, 0.36, 1), background-color 170ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-input::placeholder { color: var(--color-mist-dim, #859dbb); } .ds-input:hover { border-color: var(--color-seam-hi, #2b5382); } .ds-input:focus { outline: none; border-color: var(--color-cobalt, #3aa0ff); background: #08192c; } .ds-hint { display: block; margin-top: 0.3125rem; font-family: Figtree, ui-sans-serif, system-ui, sans-serif; font-size: 0.75rem; color: var(--color-mist-dim, #859dbb); }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Flat tonal container for lists, forms, and previews.",
+      "html": "<section class=\"ds-panel\"><p class=\"ds-panel-title\">Daftar stasiun</p><p class=\"ds-panel-meta\">2 stasiun</p></section>",
+      "css": ".ds-panel { padding: 1.25rem; border: 1px solid var(--color-seam, #1d3a5c); border-radius: 0.875rem; background: var(--color-enamel-700, #0d2340); color: var(--color-porcelain, #f3ead8); font-family: Figtree, ui-sans-serif, system-ui, sans-serif; } .ds-panel-title { margin: 0; font-size: 0.9375rem; font-weight: 600; } .ds-panel-meta { margin: 0.25rem 0 0; font-size: 0.75rem; color: var(--color-mist-dim, #859dbb); }"
+    },
+    {
+      "name": "Role Badge",
+      "kind": "chip",
+      "refersTo": "role-badge",
+      "description": "Uppercase role marker beside the account name; creator variant in scarlet.",
+      "html": "<span class=\"ds-role-badge\">Creator</span>",
+      "css": ".ds-role-badge { display: inline-flex; align-items: center; height: 1.375rem; padding-inline: 0.4375rem; border-radius: 0.3125rem; border: 1px solid #62301f; background: #1c1210; font-family: Figtree, ui-sans-serif, system-ui, sans-serif; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--color-scarlet, #ff5a3c); white-space: nowrap; }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Rail filter on mobile and category/status selector; dot ink marks the route colour.",
+      "html": "<button class=\"ds-chip\" style=\"--ink:#3aa0ff\">Segera Hadir</button>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.125rem; padding-inline: 0.6875rem; border: 1px solid var(--color-seam, #1d3a5c); border-radius: 0.5625rem; background: transparent; font-family: Figtree, ui-sans-serif, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; color: var(--color-mist, #9bb2cd); white-space: nowrap; cursor: pointer; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-chip::before { content: \"\"; width: 0.4375rem; height: 0.4375rem; border-radius: 999px; background: var(--ink, #9bb2cd); } .ds-chip:hover { border-color: var(--color-seam-hi, #2b5382); color: var(--color-porcelain, #f3ead8); } .ds-chip:focus-visible { outline: 2px solid var(--color-amber, #ffd24a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Topbar link with a 2px underline that turns scarlet on the current page.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#/\">Jelajahi</a><a class=\"ds-nav-link ds-nav-current\" href=\"#/studio\">Creator Studio</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 1.25rem; padding: 0.5rem 0; font-family: Figtree, ui-sans-serif, system-ui, sans-serif; } .ds-nav-link { position: relative; display: inline-flex; align-items: center; height: 2rem; padding-inline: 0.25rem; font-size: 0.875rem; font-weight: 500; color: var(--color-mist, #9bb2cd); text-decoration: none; border-radius: 0.375rem; transition: color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav-link::after { content: \"\"; position: absolute; inset-inline: 0.25rem; bottom: -1px; height: 2px; border-radius: 2px; background: transparent; } .ds-nav-link:hover { color: var(--color-porcelain, #f3ead8); } .ds-nav-current { color: var(--color-porcelain, #f3ead8); font-weight: 600; } .ds-nav-current::after { background: var(--color-scarlet, #ff5a3c); }"
+    },
+    {
+      "name": "Station Row",
+      "kind": "custom",
+      "refersTo": "station-row",
+      "description": "Signature catalogue row: 2px route rail with a dot, then 16:9 thumbnail and station metadata.",
+      "html": "<article class=\"ds-station\" data-ink=\"#3aa0ff\"><span class=\"ds-rail\"></span><span class=\"ds-dot\"></span><div class=\"ds-station-body\"><span class=\"ds-thumb\"></span><div><p class=\"ds-station-title\">Reakayasa</p><p class=\"ds-station-meta\">Anime · 6 Des 2026 · Stasiun 01</p></div></div></article>",
+      "css": ".ds-station { --ink: #9bb2cd; position: relative; display: grid; grid-template-columns: 1.875rem minmax(0, 1fr); align-items: center; padding-block: 1rem; font-family: Figtree, ui-sans-serif, system-ui, sans-serif; color: var(--color-porcelain, #f3ead8); } .ds-rail { position: absolute; left: 0.875rem; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); opacity: 0.34; } .ds-dot { position: relative; z-index: 1; grid-column: 1; justify-self: center; width: 0.8125rem; height: 0.8125rem; border-radius: 999px; border: 2.5px solid var(--ink); background: var(--color-enamel-800, #0a1a2f); transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-station:hover .ds-dot { background: var(--ink); } .ds-station-body { display: flex; gap: 1rem; align-items: center; } .ds-thumb { flex: none; width: 10rem; aspect-ratio: 16 / 9; border-radius: 0.625rem; border: 1px solid var(--color-seam, #1d3a5c); background: var(--color-enamel-900, #071322); } .ds-station-title { margin: 0; font-size: 1rem; font-weight: 600; } .ds-station-meta { margin: 0.25rem 0 0; font-size: 0.75rem; color: var(--color-mist-dim, #859dbb); font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Midnight Transit Diagram",
+    "overview": "FlipPlay dibaca sebagai peta jalur konten, bukan deretan kartu identik. Latar enamel biru tengah-malam (#0a1a2f) menjadi bidang gelap, rel samping satu tingkat lebih terang (#102844) memetakan kategori dan status seperti jalur kereta, dan setiap video adalah sebuah \"stasiun\" dengan titik dan lintasan berwarna. Thumbnail serta video asli dari API tetap menjadi isi utama; antarmuka memudar di belakang kontennya saat dibutuhkan.\n\nKepadatan sedang: informasi penting (judul, status, kategori, tanggal, thumbnail 16:9) tampil dalam satu baris stasiun yang dapat dipindai, bukan ditebar ke banyak kartu sama besar. Warna jalur (scarlet untuk kategori/aksi, cobalt untuk upcoming, amber untuk on going, jade untuk ok) dipakai hemat sebagai penanda arah, bukan hiasan. Semua tinta aksen hadir sebagai titik, garis 2px, atau chip kecil pada bidang gelap yang tenang.\n\nBahasa antarmuka konsisten Bahasa Indonesia, dengan suara tenang dan tegas. Tidak ada gradien dekoratif, tidak ada glassmorphism, tidak ada sudut membulat besar. Kedalaman dibangun dengan lapisan tonal, bukan bayangan.",
+    "keyCharacteristics": [
+      "Bidang enamel tengah-malam dengan rel samping terang satu tingkat.",
+      "Peta jalur: kategori & status sebagai lintasan berwarna dengan titik stasiun.",
+      "Teks porselen hangat (#f3ead8) di atas permukaan dingin; meredup ke mist untuk informasi sekunder.",
+      "Satu aksen api (scarlet) pada aksi utama; aksen lain hanya untuk status/ink.",
+      "Figtree self-host, tabular-nums untuk angka, radius sedang (10–14px).",
+      "Kontrol web standar (tombol, input, select, dialog <dialog>), tanpa ornamen."
+    ],
+    "rules": [
+      { "name": "The One Voice Rule", "body": "Scarlet muda muncul pada ≤10% satu layar: tombol primer, penanda halaman aktif, dan titik kategori. Warna lain hanya mengkode status atau menyatakan fokus/umpan balik.", "section": "colors" },
+      { "name": "The Tonal Depth Rule", "body": "Kedalaman dibuat dengan menaikkan satu tingkat tone (ground → panel → rail → rail-hi), tidak dengan bayangan, kecuali pada dialog dan toast yang memang melayang di atas halaman.", "section": "elevation" },
+      { "name": "The Tabular Number Rule", "body": "Setiap angka yang berderet vertikal (jumlah stasiun, tanggal, ukuran file, stasiun indeks) memakai tabular-nums sehingga digit tidak melompat saat data berubah.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Permukaan di dalam alur halaman datar; bayangan hanya muncul pada lapisan yang memang mengambang (dialog, toast).", "section": "elevation" }
+    ],
+    "dos": [
+      "Do pakai warna jalur (scarlet/cobalt/amber/jade) hanya sebagai --ink pada titik, garis 2px, chip, border fokus, atau tombol primer.",
+      "Do pertahankan bidang enamel (#0a1a2f) sebagai dasar dan rel (#102844) satu tingkat lebih terang untuk navigasi/peta.",
+      "Do beri angka yang berjajar tabular-nums dan batasi panjang baca ke 68ch.",
+      "Do pertahankan grid-cols-[minmax(0,1fr)] + min-width: 0 pada kontainer grid agar konten lebar tidak menggeser layout di layar sempit.",
+      "Do tampilkan umpan balik status: skeleton saat memuat, spinner di tombol & disabled selama request, role=\"alert\" untuk error, toast untuk hasil."
+    ],
+    "donts": [
+      "Don't memakai bayangan pada panel/kartu di dalam alur; kedalaman dibuat dengan lapisan tonal + border seam.",
+      "Don't memakai sudut bulat besar (≥16px) atau bentuk pill pada kontrol; radius maksimum adalah 14px pada panel/dialog.",
+      "Don't menambahkan gradien dekoratif, glassmorphism, atau ornamen gambar di luar isi media (thumbnail/video asli API).",
+      "Don't menampilkan menu atau aksi Creator ke role selain creator.",
+      "Don't memakai warna selain palet di atas untuk teks utama; teks sekunder memakai mist/mist-dim dengan kontras ≥4.5:1."
+    ]
+  }
+}

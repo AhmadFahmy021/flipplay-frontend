@@ -1,0 +1,17 @@
+{
+  "name": "fliplay-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend FlipPlay - katalog konten video dengan autentikasi JWT dan Creator Studio",
+  "scripts": {
+    "env": "node scripts/generate-env.mjs",
+    "build:css": "tailwindcss -i ./src/styles.css -o ./assets/styles.css --minify",
+    "build": "npm run env && npm run build:css",
+    "dev": "tailwindcss -i ./src/styles.css -o ./assets/styles.css --watch",
+    "serve": "php -S 127.0.0.1:5500 -t ."
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  }
+}
